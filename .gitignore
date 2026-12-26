@@ -1,0 +1,54 @@
+# Environment variables & secrets (NEVER commit these)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Django local databases & runtime files
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+logs/
+*.log
+
+# Database dumps & backups
+*.sql
+*.dump
+*.bak
+
+# Keys & certificates
+*.pem
+*.key
+*.crt
+id_rsa*
+
+# Node / frontend tooling (Module 10)
+node_modules/
+npm-debug.log*
+
+# Testing & linting caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

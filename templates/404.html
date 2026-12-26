@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found — ShopCore{% endblock %}
+
+{% block content %}
+  <div class="text-center py-5">
+    <h1 class="display-4 fw-bold">404</h1>
+    <p class="lead text-muted mb-4">We couldn't find the page you were looking for.</p>
+    <a href="{% url 'home' %}" class="btn btn-dark">Return Home</a>
+  </div>
+{% endblock %}

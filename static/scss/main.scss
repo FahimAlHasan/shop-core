@@ -1,0 +1,19 @@
+// Design tokens
+$brand-primary: #1f2937;
+$brand-accent: #2563eb;
+$surface-bg: #f8fafc;
+$text-body: #111827;
+
+body {
+  background-color: $surface-bg;
+  color: $text-body;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.hero-card {
+  background: linear-gradient(135deg, $brand-primary 0%, $brand-accent 100%);
+}
+
+.card {
+  border-radius: 0.75rem;
+}

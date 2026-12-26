@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome — ShopCore{% endblock %}
+
+{% block content %}
+  <section class="hero-card p-4 p-md-5 rounded-4 text-white mb-5">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <span class="badge bg-light text-dark mb-3">Module 1: Foundation Ready</span>
+        <h1 class="display-5 fw-bold mb-3">Shop smarter with ShopCore</h1>
+        <p class="lead mb-4 text-white-50">
+          A secure, modular single-vendor e-commerce platform built with Django,
+          PostgreSQL, Bootstrap, and Sass.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'health_check' %}" class="btn btn-light btn-lg">Check API Health</a>
+          <a href="{% url 'admin:index' %}" class="btn btn-outline-light btn-lg">Django Admin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h2 class="h5 card-title fw-semibold">Clean Architecture</h2>
+          <p class="card-text text-muted mb-0">
+            Split settings for development and production, environment-driven config,
+            and modular Django apps ready to grow feature by feature.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h2 class="h5 card-title fw-semibold">Security First</h2>
+          <p class="card-text text-muted mb-0">
+            No hardcoded secrets, DEBUG off by default in production, strict host
+            validation, hardened cookies, and secret scanning pre-commit hooks.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h2 class="h5 card-title fw-semibold">Verified Quality</h2>
+          <p class="card-text text-muted mb-0">
+            Automated tests for views and security settings, Ruff linting, and
+            Docker configuration for consistent PostgreSQL environments.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

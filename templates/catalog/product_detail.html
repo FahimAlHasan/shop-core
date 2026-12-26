@@ -49,11 +49,18 @@
           <h1 class="h3 fw-bold mb-2">{{ product.name }}</h1>
           <div class="fs-4 fw-bold text-primary mb-3">${{ product.price }}</div>
 
-          <div class="mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
             {% if product.is_in_stock %}
               <span class="badge bg-success">In stock ({{ product.stock }} available)</span>
             {% else %}
               <span class="badge bg-danger">Out of stock</span>
+            {% endif %}
+            {% if rating_summary.count %}
+              <span class="badge bg-warning text-dark">
+                {{ rating_summary.average }}/5 ({{ rating_summary.count }} review{{ rating_summary.count|pluralize }})
+              </span>
+            {% else %}
+              <span class="text-muted small">No reviews yet</span>
             {% endif %}
           </div>
 
@@ -82,6 +89,15 @@
               </button>
             {% endif %}
 
+            {% if user.is_authenticated %}
+              <form method="post" action="{% url 'reviews:wishlist_toggle' product.pk %}" class="mb-3">
+                {% csrf_token %}
+                <button type="submit" class="btn {% if is_wishlisted %}btn-outline-danger{% else %}btn-outline-dark{% endif %} w-100">
+                  {% if is_wishlisted %}Remove from Wishlist{% else %}Save to Wishlist{% endif %}
+                </button>
+              </form>
+            {% endif %}
+
             {% if user.is_authenticated and user.is_admin_role %}
               <div class="border-top pt-3 d-flex flex-wrap gap-2">
                 <a href="{% url 'catalog:product_edit' product.pk %}" class="btn btn-outline-secondary btn-sm">Edit Product</a>
@@ -97,6 +113,82 @@
       </div>
     </div>
   </div>
+
+  <section class="mb-5">
+    <h2 class="h5 fw-bold mb-3">
+      Customer Reviews
+      {% if rating_summary.count %}
+        <span class="text-muted fw-normal fs-6">
+          — {{ rating_summary.average }}/5 from {{ rating_summary.count }} review{{ rating_summary.count|pluralize }}
+        </span>
+      {% endif %}
+    </h2>
+
+    {% if can_review and review_form %}
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+          <h3 class="h6 fw-bold mb-3">Write a Review (Verified Buyer)</h3>
+          <form method="post" action="{% url 'reviews:review_create' product.pk %}">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label small fw-semibold" for="{{ review_form.rating.id_for_label }}">Rating</label>
+                {{ review_form.rating }}
+              </div>
+              <div class="col-md-8">
+                <label class="form-label small fw-semibold" for="{{ review_form.title.id_for_label }}">Title</label>
+                {{ review_form.title }}
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold" for="{{ review_form.comment.id_for_label }}">Comment</label>
+                {{ review_form.comment }}
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary btn-sm">Submit Review</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    {% elif user.is_authenticated and has_reviewed %}
+      <div class="alert alert-light border small mb-4">You have already reviewed this product.</div>
+    {% elif user.is_authenticated %}
+      <div class="alert alert-light border small mb-4">Only verified buyers (paid, shipped, or delivered orders) can submit a review.</div>
+    {% endif %}
+
+    {% if reviews %}
+      <div class="d-grid gap-3">
+        {% for review in reviews %}
+          <div class="card border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <span class="badge bg-warning text-dark me-1">{{ review.rating }}/5</span>
+                  {% if review.title %}<span class="fw-semibold">{{ review.title }}</span>{% endif %}
+                  <div class="text-muted small mt-1">
+                    By {{ review.user.username }} &middot; {{ review.created_at|date:"M d, Y" }}
+                  </div>
+                </div>
+                {% if user.is_authenticated %}
+                  {% if user.pk == review.user_id or user.is_admin_role %}
+                    <form method="post" action="{% url 'reviews:review_delete' review.pk %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                  {% endif %}
+                {% endif %}
+              </div>
+              {% if review.comment %}
+                <p class="mb-0 mt-2 small">{{ review.comment|linebreaksbr }}</p>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted small mb-0">No reviews yet.</p>
+    {% endif %}
+  </section>
 
   {% if related_products %}
     <section>

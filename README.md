@@ -9,7 +9,7 @@ A modular, single-vendor e-commerce application built with **Django**, **Postgre
 - [x] **Module 3: Catalog** — Categories, products, validated images (`Pillow`), search, filtering, whitelisted sorting, pagination, availability badges, admin-only CRUD.
 - [x] **Module 4: Cart** — Persistent guest + user carts, automatic login cart merge, Fetch API dynamic updates, server-side pricing & stock validation, DB constraints.
 - [x] **Module 5: Checkout & Orders** — Address selection, immutable order/item snapshots, atomic checkout (`select_for_update` + `F()` stock decrement), status state machine, cancellation with stock restoration, IDOR protection.
-- [ ] **Module 6: Wishlist & Reviews**
+- [x] **Module 6: Wishlist & Reviews** — Personal wishlist, 1–5 star ratings, verified-buyer check (paid/shipped/delivered only), one review per product per user, average rating aggregate, IDOR-safe deletion.
 - [ ] **Module 7: Administration Dashboard**
 - [ ] **Module 8: Notifications**
 - [ ] **Module 9: Payments (COD + SSLCommerz Sandbox)**

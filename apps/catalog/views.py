@@ -13,6 +13,9 @@ from django.views.decorators.http import require_POST
 from apps.accounts.permissions import admin_required
 from apps.catalog.forms import CategoryForm, ProductForm, ProductImageForm
 from apps.catalog.models import Category, Product, ProductImage
+from apps.reviews.forms import ReviewForm
+from apps.reviews.models import Review, WishlistItem
+from apps.reviews.services import get_product_rating_summary, has_verified_purchase
 
 PRODUCTS_PER_PAGE = 12
 
@@ -121,6 +124,22 @@ def product_detail_view(request: HttpRequest, slug: str) -> HttpResponse:
         .select_related("category")
         .prefetch_related("images")[:4]
     )
+    rating_summary = get_product_rating_summary(product)
+    reviews = Review.objects.filter(product=product, is_approved=True).select_related(
+        "user"
+    )
+    is_wishlisted = False
+    has_reviewed = False
+    can_review = False
+    if request.user.is_authenticated:
+        is_wishlisted = WishlistItem.objects.filter(
+            user=request.user, product=product
+        ).exists()
+        has_reviewed = Review.objects.filter(
+            user=request.user, product=product
+        ).exists()
+        can_review = not has_reviewed and has_verified_purchase(request.user, product)
+
     return render(
         request,
         "catalog/product_detail.html",
@@ -128,6 +147,12 @@ def product_detail_view(request: HttpRequest, slug: str) -> HttpResponse:
             "product": product,
             "images": product.images.all(),
             "related_products": related_products,
+            "rating_summary": rating_summary,
+            "reviews": reviews,
+            "is_wishlisted": is_wishlisted,
+            "has_reviewed": has_reviewed,
+            "can_review": can_review,
+            "review_form": ReviewForm() if can_review else None,
         },
     )
 

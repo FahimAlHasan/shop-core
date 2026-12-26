@@ -1,6 +1,6 @@
 # ShopCore — Full-Stack E-Commerce Web Application
 
-A modular, single-vendor e-commerce application built with **Django**, **PostgreSQL**, **Bootstrap 5**, and **Sass**. Designed as a clean, secure, interview-ready public portfolio repository.
+A modular, single-vendor e-commerce application built with **Django**, **PostgreSQL**, **Bootstrap 5**, and **Sass**.
 
 ## Feature Roadmap
 
@@ -10,7 +10,7 @@ A modular, single-vendor e-commerce application built with **Django**, **Postgre
 - [x] **Module 4: Cart** — Persistent guest + user carts, automatic login cart merge, Fetch API dynamic updates, server-side pricing & stock validation, DB constraints.
 - [x] **Module 5: Checkout & Orders** — Address selection, immutable order/item snapshots, atomic checkout (`select_for_update` + `F()` stock decrement), status state machine, cancellation with stock restoration, IDOR protection.
 - [x] **Module 6: Wishlist & Reviews** — Personal wishlist, 1–5 star ratings, verified-buyer check (paid/shipped/delivered only), one review per product per user, average rating aggregate, IDOR-safe deletion.
-- [ ] **Module 7: Administration Dashboard**
+- [x] **Module 7: Administration Dashboard** — Admin-only KPI overview, 7-day sales revenue Canvas chart (`json_script`), low-stock alerts, inventory stock updates, category/customer/order management, review moderation.
 - [ ] **Module 8: Notifications**
 - [ ] **Module 9: Payments (COD + SSLCommerz Sandbox)**
 - [ ] **Module 10: Advanced Engineering (DRF API, React Islands, CI/CD, Deployment)**

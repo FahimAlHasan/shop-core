@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Products &amp; Inventory — ShopCore{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 fw-bold mb-0">Products &amp; Inventory</h1>
+    <div class="d-flex gap-2">
+      {% if low_stock_only %}
+        <a href="{% url 'dashboard:products' %}" class="btn btn-outline-secondary btn-sm">Show All</a>
+      {% else %}
+        <a href="{% url 'dashboard:products' %}?low_stock=1" class="btn btn-outline-warning btn-sm">Low Stock (&le; {{ low_stock_threshold }})</a>
+      {% endif %}
+      <a href="{% url 'catalog:product_add' %}" class="btn btn-primary btn-sm">+ Add Product</a>
+    </div>
+  </div>
+
+  {% include "dashboard/partials/nav.html" with active="products" %}
+
+  <div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Product</th>
+            <th>SKU</th>
+            <th>Category</th>
+            <th class="text-end">Price</th>
+            <th style="width: 190px;">Stock</th>
+            <th>Active</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in products %}
+            <tr>
+              <td class="fw-semibold">
+                <a href="{{ product.get_absolute_url }}" class="text-decoration-none text-dark">{{ product.name }}</a>
+              </td>
+              <td class="small text-muted">{{ product.sku }}</td>
+              <td>{{ product.category.name }}</td>
+              <td class="text-end">${{ product.price }}</td>
+              <td>
+                <form method="post" action="{% url 'dashboard:product_stock_update' product.pk %}" class="d-flex gap-1">
+                  {% csrf_token %}
+                  <input type="number" name="stock" value="{{ product.stock }}" min="0" class="form-control form-control-sm" style="max-width: 80px;" aria-label="Stock for {{ product.name }}">
+                  <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+                </form>
+              </td>
+              <td>
+                {% if product.is_active %}
+                  <span class="badge bg-success-subtle text-success">Yes</span>
+                {% else %}
+                  <span class="badge bg-secondary-subtle text-secondary">No</span>
+                {% endif %}
+              </td>
+              <td class="text-end">
+                <a href="{% url 'catalog:product_edit' product.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="text-muted text-center py-4">No products found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

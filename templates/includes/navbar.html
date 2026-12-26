@@ -30,7 +30,7 @@
         {% if user.is_authenticated %}
           {% if user.is_admin_role %}
             <li class="nav-item">
-              <a class="nav-link text-warning" href="{% url 'accounts:admin_area' %}">Admin</a>
+              <a class="nav-link text-warning" href="{% url 'dashboard:index' %}">Dashboard</a>
             </li>
           {% endif %}
           <li class="nav-item dropdown">

@@ -1,0 +1,8 @@
+<div class="d-flex flex-wrap gap-2 mb-4 border-bottom pb-3">
+  <a href="{% url 'dashboard:index' %}" class="btn btn-sm {% if active == 'index' %}btn-dark{% else %}btn-outline-dark{% endif %}">Overview</a>
+  <a href="{% url 'dashboard:products' %}" class="btn btn-sm {% if active == 'products' %}btn-dark{% else %}btn-outline-dark{% endif %}">Products &amp; Inventory</a>
+  <a href="{% url 'dashboard:categories' %}" class="btn btn-sm {% if active == 'categories' %}btn-dark{% else %}btn-outline-dark{% endif %}">Categories</a>
+  <a href="{% url 'dashboard:orders' %}" class="btn btn-sm {% if active == 'orders' %}btn-dark{% else %}btn-outline-dark{% endif %}">Orders</a>
+  <a href="{% url 'dashboard:customers' %}" class="btn btn-sm {% if active == 'customers' %}btn-dark{% else %}btn-outline-dark{% endif %}">Customers</a>
+  <a href="{% url 'dashboard:reviews' %}" class="btn btn-sm {% if active == 'reviews' %}btn-dark{% else %}btn-outline-dark{% endif %}">Reviews</a>
+</div>

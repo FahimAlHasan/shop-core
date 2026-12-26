@@ -5,4 +5,5 @@
   <a href="{% url 'dashboard:orders' %}" class="btn btn-sm {% if active == 'orders' %}btn-dark{% else %}btn-outline-dark{% endif %}">Orders</a>
   <a href="{% url 'dashboard:customers' %}" class="btn btn-sm {% if active == 'customers' %}btn-dark{% else %}btn-outline-dark{% endif %}">Customers</a>
   <a href="{% url 'dashboard:reviews' %}" class="btn btn-sm {% if active == 'reviews' %}btn-dark{% else %}btn-outline-dark{% endif %}">Reviews</a>
+  <a href="{% url 'notifications:inbox' %}" class="btn btn-sm {% if active == 'inbox' %}btn-dark{% else %}btn-outline-dark{% endif %}">Support Inbox</a>
 </div>

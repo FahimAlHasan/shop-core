@@ -1,0 +1,7 @@
+New Support Inquiry — ShopCore
+
+From: {{ inquiry.name }} <{{ inquiry.email }}>
+Subject: {{ inquiry.subject }}
+
+Message:
+{{ inquiry.message }}

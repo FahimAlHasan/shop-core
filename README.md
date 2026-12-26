@@ -11,7 +11,7 @@ A modular, single-vendor e-commerce application built with **Django**, **Postgre
 - [x] **Module 5: Checkout & Orders** — Address selection, immutable order/item snapshots, atomic checkout (`select_for_update` + `F()` stock decrement), status state machine, cancellation with stock restoration, IDOR protection.
 - [x] **Module 6: Wishlist & Reviews** — Personal wishlist, 1–5 star ratings, verified-buyer check (paid/shipped/delivered only), one review per product per user, average rating aggregate, IDOR-safe deletion.
 - [x] **Module 7: Administration Dashboard** — Admin-only KPI overview, 7-day sales revenue Canvas chart (`json_script`), low-stock alerts, inventory stock updates, category/customer/order management, review moderation.
-- [ ] **Module 8: Notifications**
+- [x] **Module 8: Notifications** — Order confirmation & status emails via `transaction.on_commit()`, admin low-stock alerts, public contact/support form & admin support inbox.
 - [ ] **Module 9: Payments (COD + SSLCommerz Sandbox)**
 - [ ] **Module 10: Advanced Engineering (DRF API, React Islands, CI/CD, Deployment)**
 

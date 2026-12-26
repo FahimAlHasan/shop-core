@@ -1,0 +1,8 @@
+Hello {{ order.user.username }},
+
+Your ShopCore order {{ order.order_number }} has been updated.
+
+New Status: {{ order.get_status_display }}
+Total: ${{ order.total }}
+
+You can view your order details anytime in your account under My Orders.

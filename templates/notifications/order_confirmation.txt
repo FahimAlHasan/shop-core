@@ -1,0 +1,19 @@
+Hello {{ order.user.username }},
+
+Thank you for your order with ShopCore!
+
+Order Number: {{ order.order_number }}
+Status: {{ order.get_status_display }}
+
+Items:
+{% for item in items %}- {{ item.quantity }} x {{ item.product_name }} (${{ item.unit_price }} each) = ${{ item.line_total }}
+{% endfor %}
+Subtotal: ${{ order.subtotal }}
+Shipping: ${{ order.shipping_cost }}
+Total: ${{ order.total }}
+
+Shipping To:
+{{ order.shipping_full_name }}
+{{ order.formatted_shipping_address }}
+
+Thank you for shopping with us!

@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     "apps.orders",
     "apps.reviews",
     "apps.dashboard",
+    "apps.notifications",
 ]
 
 MIDDLEWARE = [
@@ -139,6 +140,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 EMAIL_BACKEND = os.environ.get(
     "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
 )
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "noreply@shopcore.local")
 
 # Custom user model (set before the very first migration).
 AUTH_USER_MODEL = "accounts.User"

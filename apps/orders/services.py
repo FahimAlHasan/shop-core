@@ -8,6 +8,11 @@ from django.db.models import F
 from apps.accounts.models import Address
 from apps.cart.models import Cart
 from apps.catalog.models import Product
+from apps.notifications.services import (
+    send_low_stock_alert_if_needed,
+    send_order_confirmation_email,
+    send_order_status_email,
+)
 from apps.orders.models import Order, OrderItem
 
 # Flat shipping rate kept simple and transparent for the portfolio app.
@@ -96,6 +101,16 @@ def create_order_from_cart(user, address: Address, notes: str = "") -> Order:
         Product.objects.filter(pk=product.pk).update(stock=F("stock") - quantity)
 
     cart.items.all().delete()
+
+    # Schedule emails ONLY after the DB transaction commits successfully.
+    updated_product_ids = [product.pk for product, _, _ in prepared_items]
+
+    def _notify_after_order() -> None:
+        send_order_confirmation_email(order)
+        for updated_product in Product.objects.filter(pk__in=updated_product_ids):
+            send_low_stock_alert_if_needed(updated_product)
+
+    transaction.on_commit(_notify_after_order)
     return order
 
 
@@ -121,6 +136,7 @@ def cancel_order(order: Order, actor, is_admin: bool = False) -> Order:
             stock=F("stock") + item.quantity
         )
 
+    transaction.on_commit(lambda: send_order_status_email(locked_order))
     return locked_order
 
 
@@ -140,4 +156,5 @@ def transition_order_status(order: Order, new_status: str, actor) -> Order:
 
     locked_order.status = new_status
     locked_order.save(update_fields=["status", "updated_at"])
+    transaction.on_commit(lambda: send_order_status_email(locked_order))
     return locked_order

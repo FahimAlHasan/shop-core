@@ -1,0 +1,7 @@
+Low Stock Alert — ShopCore
+
+Product: {{ product.name }} (SKU: {{ product.sku }})
+Current Stock: {{ product.stock }}
+Alert Threshold: {{ threshold }}
+
+Please restock this item in the Administration Dashboard soon.

@@ -1,101 +1,155 @@
-# ShopCore — Full-Stack E-Commerce Web Application
+# ShopCore
 
-A modular, single-vendor e-commerce application built with **Django**, **PostgreSQL**, **Bootstrap 5**, and **Sass**.
+A production-oriented, single-vendor e-commerce platform built with **Django**, **Django REST Framework**, and **PostgreSQL**.
 
-## Feature Roadmap
+Designed around strict server-side invariants, atomic inventory transitions, role-based access control, verified payment callbacks, and clean modular architecture.
 
-- [x] **Module 1: Foundation** — Django project, split settings, env config, PostgreSQL + Docker setup, `.gitignore`, `.env.example`, pre-commit secret scanning, base templates, Bootstrap + Sass, health check, initial tests.
-- [x] **Module 2: Authentication & Users** — Custom `User` model with customer/admin roles, registration, login/logout, password change/reset, profile & shipping addresses, unique default address constraint, IDOR & RBAC protection.
-- [x] **Module 3: Catalog** — Categories, products, validated images (`Pillow`), search, filtering, whitelisted sorting, pagination, availability badges, admin-only CRUD.
-- [x] **Module 4: Cart** — Persistent guest + user carts, automatic login cart merge, Fetch API dynamic updates, server-side pricing & stock validation, DB constraints.
-- [x] **Module 5: Checkout & Orders** — Address selection, immutable order/item snapshots, atomic checkout (`select_for_update` + `F()` stock decrement), status state machine, cancellation with stock restoration, IDOR protection.
-- [x] **Module 6: Wishlist & Reviews** — Personal wishlist, 1–5 star ratings, verified-buyer check (paid/shipped/delivered only), one review per product per user, average rating aggregate, IDOR-safe deletion.
-- [x] **Module 7: Administration Dashboard** — Admin-only KPI overview, 7-day sales revenue Canvas chart (`json_script`), low-stock alerts, inventory stock updates, category/customer/order management, review moderation.
-- [x] **Module 8: Notifications** — Order confirmation & status emails via `transaction.on_commit()`, admin low-stock alerts, public contact/support form & admin support inbox.
-- [x] **Module 9: Payments (COD + SSLCommerz Sandbox)** — Cash on Delivery, SSLCommerz v4 sandbox initiation, server-to-server validation & IPN idempotency, amount/currency verification, admin refund workflow, zero card data stored.
-- [ ] **Module 10: Advanced Engineering (DRF API, React Islands, CI/CD, Deployment)**
+---
+
+## Key Features
+
+- **Accounts & RBAC:** Custom `User` model (`customer` / `admin` roles), registration, login/logout, password change & reset, shipping address book with a single default address enforced at the database level.
+- **Catalog:** Nested categories, products, `Pillow`-verified image uploads, search, category/price/stock filtering, allowlisted sorting, pagination, and admin-only CRUD.
+- **Shopping Cart:** Persistent guest (session) and user (database) carts with automatic merge on login, progressive Fetch API updates, and server-side pricing and stock validation.
+- **Checkout & Orders:** Atomic order creation (`transaction.atomic` + `select_for_update` + `F()` stock updates), immutable shipping/pricing snapshots, explicit status state machine, and cancellation with safe stock restoration.
+- **Wishlist & Reviews:** Personal wishlist, 1–5 star ratings restricted to verified buyers (`paid`/`shipped`/`delivered`), one review per product per user, and SQL-aggregated average ratings.
+- **Admin Dashboard:** Revenue KPIs, 7-day sales chart (rendered with zero-dependency Canvas via Django's `json_script`), low-stock alerts, inline stock management, order/category/customer views, and review moderation.
+- **Notifications:** `transaction.on_commit()` order confirmation & status emails, admin low-stock alerts, public contact form, and admin support inbox.
+- **Payments:** Cash on Delivery (COD) and **SSLCommerz v4 Sandbox** integration with server-to-server transaction validation, amount/currency verification, idempotent IPN handling, and admin refund workflow (no card data stored).
+- **REST API (`/api/v1/`):** Versioned DRF API with Token/Session auth, role-based & object-level permissions, cached category listings with invalidation, and rate-limiting throttles.
+
+---
 
 ## Tech Stack
 
-- **Backend:** Python 3.12+, Django 5.2+
-- **Database:** PostgreSQL 16 (via `psycopg`)
-- **Frontend:** HTML5, Sass, CSS3, Bootstrap 5, JavaScript (ES6+)
-- **Quality & Security:** Django `TestCase`, Ruff, `pre-commit`, `detect-secrets`
-- **Containers:** Docker & Docker Compose
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend** | Python 3.12+, Django 5.2+, Django REST Framework |
+| **Database** | PostgreSQL (`psycopg` 3) |
+| **Frontend** | HTML5, Sass, CSS3, Bootstrap 5, ES6+ JavaScript |
+| **Payments** | Cash on Delivery, SSLCommerz v4 Sandbox API (`urllib`) |
+| **Quality & CI** | Django `TestCase` (68 tests), Ruff, `pre-commit`, `detect-secrets`, GitHub Actions |
+| **Containers** | Docker, Docker Compose |
 
-## Project Structure
+---
 
-```text
-config/            # Django config, URLs, WSGI/ASGI, split settings (base/dev/prod)
-templates/         # Base layout, shared includes, pages, 404/500 templates
-static/scss/       # Sass source files
-static/css/        # Compiled CSS
-static/js/         # ES6+ frontend scripts
-requirements/      # Pinned base and dev dependencies
-Dockerfile         # Container definition for the Django app
-docker-compose.yml # Web + PostgreSQL services
+## Architecture Overview
+
+| Path | Responsibility |
+| :--- | :--- |
+| `config/` | Split settings (`base`/`dev`/`prod`), root URLs, WSGI/ASGI |
+| `apps/accounts/` | Custom `User`, auth flows, profile, shipping addresses, RBAC |
+| `apps/catalog/` | Categories, products, image validators, search & filters |
+| `apps/cart/` | Session/DB cart, login merge signal, Fetch API JSON views |
+| `apps/orders/` | Atomic checkout, snapshots, status state machine |
+| `apps/reviews/` | Wishlist & verified-buyer reviews |
+| `apps/dashboard/` | Admin KPIs, `TruncDate` sales analytics, inventory, moderation |
+| `apps/notifications/` | `on_commit` emails, low-stock alerts, support inbox |
+| `apps/payments/` | COD, SSLCommerz v4 init/validation/IPN, refunds |
+| `apps/api/` | DRF `/api/v1/` endpoints, caching, throttling |
+| `templates/` | Base layout, shared partials, app views, `403`/`404`/`500` pages |
+| `static/` | Sass source, compiled CSS, vanilla ES6+ JS |
+| `.github/workflows/` | CI pipeline (Ruff + migrations check + PostgreSQL tests) |
+| `requirements/` | Pinned base & dev dependencies |
+
+---
+
+## Quick Start
+
+### 1. Clone & install dependencies
+```bash
+git clone https://github.com/FahimAlHasan/shop-core.git
+cd <shop-core>
+python -m venv .venv
+
+# Windows (PowerShell)
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements/dev.txt
 ```
 
-## Quick Start (Local Development)
+### 2. Configure environment
+```bash
+cp .env.example .env
+```
+Generate a secret key and set `DJANGO_SECRET_KEY` and your PostgreSQL credentials in `.env`:
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
 
-1. **Create a virtual environment and install dependencies:**
-   ```bash
-   python -m venv .venv
-   # Windows (PowerShell)
-   .\.venv\Scripts\Activate.ps1
-   # macOS/Linux
-   source .venv/bin/activate
+### 3. Run migrations & start server
+```bash
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
 
-   pip install -r requirements/dev.txt
-   ```
+> **Using Docker Compose:**
+> ```bash
+> docker compose up --build
+> docker compose exec web python manage.py migrate
+> ```
 
-2. **Configure environment variables:**
-   ```bash
-   cp .env.example .env
-   ```
-   Edit `.env` with your local values. Never commit `.env`.
-
-3. **Run with Docker Compose (recommended for PostgreSQL):**
-   ```bash
-   docker compose up --build
-   docker compose exec web python manage.py migrate
-   ```
-
-4. **Temporary local option without PostgreSQL/Docker:**
-   Set `USE_SQLITE_FOR_DEV=True` in your local `.env` (never used in `prod.py`), then run:
-   ```bash
-   python manage.py migrate
-   python manage.py runserver
-   ```
+---
 
 ## Environment Variables
 
-| Variable | Required in Prod | Description |
+| Variable | Required in Prod | Default / Notes |
 | :--- | :---: | :--- |
 | `DJANGO_SETTINGS_MODULE` | Yes | `config.settings.dev` or `config.settings.prod` |
-| `DJANGO_SECRET_KEY` | Yes | Strong random secret key |
-| `DJANGO_DEBUG` | No (`False` default) | Enable debug mode in local dev only |
-| `DJANGO_ALLOWED_HOSTS` | Yes | Comma-separated list of allowed hostnames |
-| `POSTGRES_DB` | Yes | PostgreSQL database name |
+| `DJANGO_SECRET_KEY` | Yes | Random secret key (wrap in single quotes in `.env`) |
+| `DJANGO_DEBUG` | No | `False` in `base.py` and locked `False` in `prod.py` |
+| `DJANGO_ALLOWED_HOSTS` | Yes | Comma-separated hostnames |
+| `POSTGRES_DB` | Yes | Database name (`ecommerce_db`) |
 | `POSTGRES_USER` | Yes | PostgreSQL username |
 | `POSTGRES_PASSWORD` | Yes | PostgreSQL password |
-| `POSTGRES_HOST` | Yes | Database host (`db` in Docker Compose) |
-| `POSTGRES_PORT` | No (`5432`) | Database port |
-| `USE_SQLITE_FOR_DEV` | Dev only | Opt-in local SQLite fallback when Postgres is unavailable |
-| `EMAIL_BACKEND` | No | Defaults to console backend in dev |
+| `POSTGRES_HOST` | Yes | `localhost` (or `db` in Docker Compose) |
+| `POSTGRES_PORT` | No | `5432` |
+| `USE_SQLITE_FOR_DEV` | Dev only | Optional local fallback when PostgreSQL is unavailable |
+| `EMAIL_BACKEND` | No | Console backend in development |
+| `DEFAULT_CURRENCY` | No | `BDT` |
+| `SSLCOMMERZ_BASE_URL` | No | `https://sandbox.sslcommerz.com` |
+| `SSLCOMMERZ_STORE_ID` | For online pay | Sandbox or live store ID |
+| `SSLCOMMERZ_STORE_PASSWD` | For online pay | Sandbox or live store password |
 
-## Running Tests & Linting
+---
+
+## REST API (`/api/v1/`)
+
+| Endpoint | Methods | Auth | Purpose |
+| :--- | :--- | :--- | :--- |
+| `/api/v1/auth/token/` | `POST` | Public (`10/min`) | Obtain DRF auth token |
+| `/api/v1/categories/` | `GET`, `POST` | Public / Admin | Cached active categories list & creation |
+| `/api/v1/products/` | `GET`, `POST` | Public / Admin | Search (`?q=`), filter (`?category=`), create |
+| `/api/v1/products/<slug>/` | `GET`, `PATCH`, `DELETE` | Public / Admin | Product detail & admin updates |
+| `/api/v1/cart/` | `GET` | Authenticated | Current cart with server-computed subtotal |
+| `/api/v1/cart/items/` | `POST` | Authenticated | Add product (`product_id`, `quantity`) |
+| `/api/v1/orders/` | `GET` | Authenticated | Own orders (all for admins) |
+| `/api/v1/orders/<order_number>/` | `GET` | Owner / Admin | Order detail (object-level IDOR protection) |
+
+Default rate limits: `60/min` (anonymous), `120/min` (authenticated), `10/min` (token auth).
+
+---
+
+## Testing & Quality
 
 ```bash
 python manage.py check
+python manage.py makemigrations --check --dry-run
 python manage.py test
 ruff check .
 ruff format --check .
 ```
 
-## Security Practices
+GitHub Actions (`.github/workflows/ci.yml`) runs Ruff, migration drift checks, Django system checks, and the full test suite against PostgreSQL on every push and pull request.
 
-- Secrets are never hardcoded or committed; `.env` is ignored via `.gitignore`.
-- `prod.py` fails fast if `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, or database credentials are missing.
-- `DEBUG` defaults to `False` in `base.py` and is locked to `False` in `prod.py`.
-- Pre-commit configuration includes `detect-secrets` to catch accidental secret commits.
+---
+
+## Security Highlights
+
+- **Fail-closed configuration:** `prod.py` refuses to start if secrets, `ALLOWED_HOSTS`, or DB credentials are missing, and enforces HTTPS, HSTS, `HttpOnly`, `Secure`, and `SameSite=Lax` cookies.
+- **Public repo hygiene:** `.env`, databases, media uploads, and logs are gitignored; `pre-commit` includes `detect-secrets`.
+- **Authorization & IDOR defense:** Role-based `@admin_required` checks, POST-only state mutations with CSRF protection, and strict ownership filtering across addresses, orders, reviews, payments, and API endpoints.
+- **Financial integrity:** Client-submitted prices and totals are always ignored; order stock updates use row locking and `F()` expressions; SSLCommerz callbacks are verified server-to-server for status, `tran_id`, amount, and currency with idempotency guards.

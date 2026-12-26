@@ -5,19 +5,33 @@ import os
 from unittest.mock import patch
 
 from django.core.exceptions import ImproperlyConfigured
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
+from apps.catalog.models import Category, Product
 
-class FoundationViewsTests(SimpleTestCase):
-    """Verify core landing, health check, and error handling routes."""
 
-    def test_home_page_renders_with_base_layout(self) -> None:
+class FoundationViewsTests(TestCase):
+    """Verify core storefront landing, health check, and error handling routes."""
+
+    def test_home_page_renders_storefront_with_real_catalog_data(self) -> None:
+        category = Category.objects.create(name="Electronics", slug="electronics")
+        Product.objects.create(
+            category=category,
+            name="Wireless Earbuds",
+            slug="wireless-earbuds",
+            sku="EL-001",
+            price="49.99",
+            stock=10,
+        )
         response = self.client.get(reverse("home"))
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "pages/home.html")
         self.assertTemplateUsed(response, "base.html")
         self.assertContains(response, "ShopCore")
+        self.assertContains(response, "Electronics")
+        self.assertContains(response, "Wireless Earbuds")
+        self.assertNotContains(response, "Module 1: Foundation Ready")
 
     def test_health_check_returns_ok_json(self) -> None:
         response = self.client.get(reverse("health_check"))

@@ -5,7 +5,7 @@ A modular, single-vendor e-commerce application built with **Django**, **Postgre
 ## Feature Roadmap
 
 - [x] **Module 1: Foundation** — Django project, split settings, env config, PostgreSQL + Docker setup, `.gitignore`, `.env.example`, pre-commit secret scanning, base templates, Bootstrap + Sass, health check, initial tests.
-- [ ] **Module 2: Authentication & Users**
+- [x] **Module 2: Authentication & Users** — Custom `User` model with customer/admin roles, registration, login/logout, password change/reset, profile & shipping addresses, unique default address constraint, IDOR & RBAC protection.
 - [ ] **Module 3: Catalog**
 - [ ] **Module 4: Cart**
 - [ ] **Module 5: Checkout & Orders**

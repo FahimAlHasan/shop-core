@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Access — ShopCore{% endblock %}
+
+{% block content %}
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+      <h1 class="h4 fw-bold mb-2">Administrator Area</h1>
+      <p class="text-muted mb-0">
+        Access verified for <strong>{{ user.username }}</strong> ({{ user.get_role_display }}).
+        The full sales &amp; inventory dashboard arrives in Module 7.
+      </p>
+    </div>
+  </div>
+{% endblock %}

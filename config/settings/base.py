@@ -52,7 +52,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    # Local apps will be registered here as each module is built.
+    # Local apps
+    "apps.accounts",
 ]
 
 MIDDLEWARE = [
@@ -132,5 +133,13 @@ MEDIA_ROOT = BASE_DIR / "media"
 EMAIL_BACKEND = os.environ.get(
     "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
 )
+
+# Custom user model (set before the very first migration).
+AUTH_USER_MODEL = "accounts.User"
+
+# Authentication redirects
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "accounts:profile"
+LOGOUT_REDIRECT_URL = "home"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

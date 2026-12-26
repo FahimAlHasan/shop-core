@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Pay for Order {{ order.order_number }} — ShopCore{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h4 fw-bold mb-1">Select Payment Method</h1>
+          <p class="text-muted small mb-4">
+            Order <strong>{{ order.order_number }}</strong> &middot; Total: <strong>${{ order.total }}</strong>
+          </p>
+
+          <div class="d-grid gap-3">
+            <div class="border rounded-3 p-3">
+              <h2 class="h6 fw-bold mb-1">Cash on Delivery (COD)</h2>
+              <p class="small text-muted mb-3">Pay in cash when your order arrives at your doorstep.</p>
+              <form method="post" action="{% url 'payments:cod' order.order_number %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-dark w-100">Confirm Cash on Delivery</button>
+              </form>
+            </div>
+
+            <div class="border rounded-3 p-3">
+              <h2 class="h6 fw-bold mb-1">SSLCommerz Online Payment (Sandbox)</h2>
+              <p class="small text-muted mb-3">
+                Pay securely via bKash, Nagad, cards, or mobile banking on the SSLCommerz hosted page.
+                ShopCore never stores your card details.
+              </p>
+              <form method="post" action="{% url 'payments:sslcommerz_start' order.order_number %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary w-100">Pay Online with SSLCommerz</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="mt-3 text-center">
+            <a href="{% url 'orders:detail' order.order_number %}" class="small text-muted">Back to order details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

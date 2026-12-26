@@ -16,6 +16,7 @@ urlpatterns = [
     path("reviews/", include("apps.reviews.urls")),
     path("dashboard/", include("apps.dashboard.urls")),
     path("notifications/", include("apps.notifications.urls")),
+    path("payments/", include("apps.payments.urls")),
     path("health/", health_check_view, name="health_check"),
     path("", home_view, name="home"),
 ]

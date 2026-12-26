@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     "apps.reviews",
     "apps.dashboard",
     "apps.notifications",
+    "apps.payments",
 ]
 
 MIDDLEWARE = [
@@ -141,6 +142,14 @@ EMAIL_BACKEND = os.environ.get(
     "EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
 )
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "noreply@shopcore.local")
+
+# Currency & Payment Gateway (SSLCommerz Sandbox — Bangladesh)
+DEFAULT_CURRENCY = os.environ.get("DEFAULT_CURRENCY", "BDT")
+SSLCOMMERZ_BASE_URL = os.environ.get(
+    "SSLCOMMERZ_BASE_URL", "https://sandbox.sslcommerz.com"
+)
+SSLCOMMERZ_STORE_ID = os.environ.get("SSLCOMMERZ_STORE_ID", "")
+SSLCOMMERZ_STORE_PASSWD = os.environ.get("SSLCOMMERZ_STORE_PASSWD", "")
 
 # Custom user model (set before the very first migration).
 AUTH_USER_MODEL = "accounts.User"

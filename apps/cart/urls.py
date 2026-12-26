@@ -1,0 +1,14 @@
+"""URL routes for shopping cart actions."""
+
+from django.urls import path
+
+from apps.cart import views
+
+app_name = "cart"
+
+urlpatterns = [
+    path("", views.cart_detail_view, name="detail"),
+    path("add/<int:product_id>/", views.cart_add_view, name="add"),
+    path("update/<int:product_id>/", views.cart_update_view, name="update"),
+    path("remove/<int:product_id>/", views.cart_remove_view, name="remove"),
+]

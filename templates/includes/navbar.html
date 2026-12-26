@@ -23,7 +23,9 @@
       </ul>
       <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
         <li class="nav-item">
-          <a class="nav-link disabled" href="#" aria-disabled="true">Cart (0)</a>
+          <a class="nav-link" href="{% url 'cart:detail' %}">
+            Cart (<span id="cart-badge">{{ cart_item_count }}</span>)
+          </a>
         </li>
         {% if user.is_authenticated %}
           {% if user.is_admin_role %}

@@ -8,7 +8,7 @@ A modular, single-vendor e-commerce application built with **Django**, **Postgre
 - [x] **Module 2: Authentication & Users** — Custom `User` model with customer/admin roles, registration, login/logout, password change/reset, profile & shipping addresses, unique default address constraint, IDOR & RBAC protection.
 - [x] **Module 3: Catalog** — Categories, products, validated images (`Pillow`), search, filtering, whitelisted sorting, pagination, availability badges, admin-only CRUD.
 - [x] **Module 4: Cart** — Persistent guest + user carts, automatic login cart merge, Fetch API dynamic updates, server-side pricing & stock validation, DB constraints.
-- [ ] **Module 5: Checkout & Orders**
+- [x] **Module 5: Checkout & Orders** — Address selection, immutable order/item snapshots, atomic checkout (`select_for_update` + `F()` stock decrement), status state machine, cancellation with stock restoration, IDOR protection.
 - [ ] **Module 6: Wishlist & Reviews**
 - [ ] **Module 7: Administration Dashboard**
 - [ ] **Module 8: Notifications**

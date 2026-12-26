@@ -98,9 +98,15 @@
               <span class="fw-bold">Subtotal</span>
               <span class="fw-bold fs-5" id="cart-subtotal">${{ subtotal }}</span>
             </div>
-            <button type="button" class="btn btn-primary w-100 mb-2" disabled>
-              Proceed to Checkout (Module 5)
-            </button>
+            {% if has_unavailable_items %}
+              <button type="button" class="btn btn-secondary w-100 mb-2" disabled>
+                Fix Unavailable Items to Checkout
+              </button>
+            {% else %}
+              <a href="{% url 'orders:checkout' %}" class="btn btn-primary w-100 mb-2">
+                Proceed to Checkout
+              </a>
+            {% endif %}
             <a href="{% url 'catalog:product_list' %}" class="btn btn-outline-secondary w-100">
               Continue Shopping
             </a>

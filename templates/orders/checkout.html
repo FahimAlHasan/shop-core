@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout — ShopCore{% endblock %}
+
+{% block content %}
+  <h1 class="h3 fw-bold mb-4">Checkout</h1>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 fw-bold mb-0">Shipping Address</h2>
+            <a href="{% url 'accounts:address_add' %}" class="btn btn-sm btn-outline-dark">+ Add new address</a>
+          </div>
+
+          {% if addresses %}
+            <form method="post" action="{% url 'orders:checkout' %}">
+              {% csrf_token %}
+              <div class="d-grid gap-2 mb-4">
+                {% for address in addresses %}
+                  <label class="border rounded-3 p-3 d-flex align-items-start gap-2 {% if address.is_default %}border-primary bg-light{% endif %}" style="cursor: pointer;">
+                    <input
+                      type="radio"
+                      name="address_id"
+                      value="{{ address.pk }}"
+                      class="form-check-input mt-1"
+                      {% if address.is_default or forloop.first and not addresses.0.is_default %}checked{% endif %}
+                      required
+                    >
+                    <span>
+                      <span class="fw-semibold d-block">
+                        {% if address.label %}{{ address.label }} — {% endif %}{{ address.full_name }}
+                        {% if address.is_default %}<span class="badge bg-primary ms-1">Default</span>{% endif %}
+                      </span>
+                      <span class="small text-muted d-block">{{ address.phone }}</span>
+                      <span class="small">{{ address.formatted_summary }}</span>
+                    </span>
+                  </label>
+                {% endfor %}
+              </div>
+
+              <div class="mb-4">
+                <label for="orderNotes" class="form-label fw-semibold">Order notes (optional)</label>
+                <textarea id="orderNotes" name="notes" rows="2" class="form-control" placeholder="Delivery instructions..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg w-100">
+                Place Order (${{ total }})
+              </button>
+              <p class="small text-muted text-center mt-2 mb-0">
+                Payment integration (COD &amp; online gateway) arrives in Module 9.
+              </p>
+            </form>
+          {% else %}
+            <div class="alert alert-info mb-0">
+              You don't have any saved shipping addresses yet.
+              <a href="{% url 'accounts:address_add' %}" class="alert-link">Add an address</a>
+              to complete checkout.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h5 fw-bold mb-3">Order Summary</h2>
+          <ul class="list-group list-group-flush mb-3">
+            {% for item in items %}
+              <li class="list-group-item px-0 d-flex justify-content-between gap-2">
+                <div>
+                  <div class="fw-semibold">{{ item.product.name }}</div>
+                  <div class="small text-muted">{{ item.quantity }} &times; ${{ item.product.price }}</div>
+                </div>
+                <span class="fw-semibold">${{ item.line_total }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Subtotal</span>
+            <span>${{ subtotal }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Shipping</span>
+            <span>${{ shipping_cost }}</span>
+          </div>
+          <div class="d-flex justify-content-between border-top pt-2 fw-bold fs-5">
+            <span>Total</span>
+            <span>${{ total }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
